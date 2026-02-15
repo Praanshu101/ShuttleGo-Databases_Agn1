@@ -3,7 +3,6 @@
 -- Host: localhost    Database: shuttle_system
 -- ------------------------------------------------------
 -- Server version	8.4.8
-USE shuttle_system;
 
 /*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
 /*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
@@ -35,27 +34,16 @@ CREATE TABLE `BOOKING` (
   KEY `TripID` (`TripID`),
   CONSTRAINT `BOOKING_ibfk_1` FOREIGN KEY (`MemberID`) REFERENCES `MEMBER` (`MemberID`),
   CONSTRAINT `BOOKING_ibfk_2` FOREIGN KEY (`TripID`) REFERENCES `TRIP` (`TripID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `BOOKING`
 --
-INSERT INTO Booking (BookingID, MemberID, TripID, SeatNo, BookedAt, Status) VALUES
-(1,1,1,5,NOW(),'Confirmed'),
-(2,2,1,6,NOW(),'Confirmed'),
-(3,3,2,10,NOW(),'Confirmed'),
-(4,4,3,12,NOW(),'Cancelled'),
-(5,5,4,8,NOW(),'Confirmed'),
-(6,6,5,15,NOW(),'Confirmed'),
-(7,7,6,3,NOW(),'Confirmed'),
-(8,8,7,9,NOW(),'Confirmed'),
-(9,9,8,4,NOW(),'Confirmed'),
-(10,10,9,7,NOW(),'No-show');
-
 
 LOCK TABLES `BOOKING` WRITE;
 /*!40000 ALTER TABLE `BOOKING` DISABLE KEYS */;
+INSERT INTO `BOOKING` VALUES (1,1,1,'2026-02-15 10:55:18',5,'Confirmed'),(2,2,1,'2026-02-15 10:55:18',6,'Confirmed'),(3,3,2,'2026-02-15 10:55:18',10,'Confirmed'),(4,4,3,'2026-02-15 10:55:18',12,'Cancelled'),(5,5,4,'2026-02-15 10:55:18',8,'Confirmed'),(6,6,5,'2026-02-15 10:55:18',15,'Confirmed'),(7,7,6,'2026-02-15 10:55:18',3,'Confirmed'),(8,8,7,'2026-02-15 10:55:18',9,'Confirmed'),(9,9,8,'2026-02-15 10:55:18',4,'Confirmed'),(10,10,9,'2026-02-15 10:55:18',7,'No-show');
 /*!40000 ALTER TABLE `BOOKING` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -74,26 +62,16 @@ CREATE TABLE `DRIVER` (
   `ExperienceYears` int DEFAULT NULL,
   PRIMARY KEY (`DriverID`),
   UNIQUE KEY `LicenseNo` (`LicenseNo`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `DRIVER`
 --
-INSERT INTO Driver (DriverID, Name, Phone, LicenseNo, ExperienceYears) VALUES
-(1,'Ramesh Kumar','9123456780','DL1001',5),
-(2,'Suresh Yadav','9234567890','DL1002',7),
-(3,'Mahesh Patil','9345678901','DL1003',6),
-(4,'Ganesh Rao','9456789012','DL1004',8),
-(5,'Vijay Singh','9567890123','DL1005',4),
-(6,'Ajay Verma','9678901234','DL1006',9),
-(7,'Sunil Sharma','9789012345','DL1007',5),
-(8,'Deepak Jha','9890123456','DL1008',6),
-(9,'Ravi Chauhan','9901234567','DL1009',10),
-(10,'Manoj Tiwari','9012345678','DL1010',3);
 
 LOCK TABLES `DRIVER` WRITE;
 /*!40000 ALTER TABLE `DRIVER` DISABLE KEYS */;
+INSERT INTO `DRIVER` VALUES (1,'Ramesh Kumar','9123456780','DL1001',5),(2,'Suresh Yadav','9234567890','DL1002',7),(3,'Mahesh Patil','9345678901','DL1003',6),(4,'Ganesh Rao','9456789012','DL1004',8),(5,'Vijay Singh','9567890123','DL1005',4),(6,'Ajay Verma','9678901234','DL1006',9),(7,'Sunil Sharma','9789012345','DL1007',5),(8,'Deepak Jha','9890123456','DL1008',6),(9,'Ravi Chauhan','9901234567','DL1009',10),(10,'Manoj Tiwari','9012345678','DL1010',3);
 /*!40000 ALTER TABLE `DRIVER` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -114,26 +92,16 @@ CREATE TABLE `MEMBER` (
   `CreatedAt` datetime DEFAULT CURRENT_TIMESTAMP,
   PRIMARY KEY (`MemberID`),
   UNIQUE KEY `Email` (`Email`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `MEMBER`
 --
-INSERT INTO Member (MemberID, Name, Age, Email, Phone, CreatedAt) VALUES
-(1,'Rahul Mehta',20,'rahul@gmail.com','9876543210',NOW()),
-(2,'Ananya Shah',21,'ananya@gmail.com','9876501234',NOW()),
-(3,'Karan Patel',22,'karan@gmail.com','9876512345',NOW()),
-(4,'Sneha Joshi',19,'sneha@gmail.com','9876523456',NOW()),
-(5,'Arjun Singh',23,'arjun@gmail.com','9876534567',NOW()),
-(6,'Priya Nair',20,'priya@gmail.com','9876545678',NOW()),
-(7,'Vivek Rao',21,'vivek@gmail.com','9876556789',NOW()),
-(8,'Isha Desai',22,'isha@gmail.com','9876567890',NOW()),
-(9,'Rohan Das',24,'rohan@gmail.com','9876578901',NOW()),
-(10,'Meera Kapoor',20,'meera@gmail.com','9876589012',NOW());
 
 LOCK TABLES `MEMBER` WRITE;
 /*!40000 ALTER TABLE `MEMBER` DISABLE KEYS */;
+INSERT INTO `MEMBER` VALUES (1,'Rahul Mehta',20,'rahul@gmail.com','9876543210',NULL,'2026-02-15 10:55:18'),(2,'Ananya Shah',21,'ananya@gmail.com','9876501234',NULL,'2026-02-15 10:55:18'),(3,'Karan Patel',22,'karan@gmail.com','9876512345',NULL,'2026-02-15 10:55:18'),(4,'Sneha Joshi',19,'sneha@gmail.com','9876523456',NULL,'2026-02-15 10:55:18'),(5,'Arjun Singh',23,'arjun@gmail.com','9876534567',NULL,'2026-02-15 10:55:18'),(6,'Priya Nair',20,'priya@gmail.com','9876545678',NULL,'2026-02-15 10:55:18'),(7,'Vivek Rao',21,'vivek@gmail.com','9876556789',NULL,'2026-02-15 10:55:18'),(8,'Isha Desai',22,'isha@gmail.com','9876567890',NULL,'2026-02-15 10:55:18'),(9,'Rohan Das',24,'rohan@gmail.com','9876578901',NULL,'2026-02-15 10:55:18'),(10,'Meera Kapoor',20,'meera@gmail.com','9876589012',NULL,'2026-02-15 10:55:18');
 /*!40000 ALTER TABLE `MEMBER` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -154,26 +122,16 @@ CREATE TABLE `PENALTY` (
   PRIMARY KEY (`PenaltyID`),
   KEY `BookingID` (`BookingID`),
   CONSTRAINT `PENALTY_ibfk_1` FOREIGN KEY (`BookingID`) REFERENCES `BOOKING` (`BookingID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `PENALTY`
 --
-INSERT INTO Penalty (PenaltyID, BookingID, Amount, Reason, IssuedAt, PaidStatus) VALUES
-(1,4,100,'Late Cancellation',NOW(),'Paid'),
-(2,10,150,'No-show',NOW(),'Unpaid'),
-(3,3,50,'Seat Change Fee',NOW(),'Paid'),
-(4,2,75,'Delay Fee',NOW(),'Paid'),
-(5,5,100,'No-show',NOW(),'Unpaid'),
-(6,6,120,'Late Cancellation',NOW(),'Paid'),
-(7,7,80,'No-show',NOW(),'Unpaid'),
-(8,8,60,'Seat Change Fee',NOW(),'Paid'),
-(9,9,90,'No-show',NOW(),'Unpaid'),
-(10,1,40,'Delay Fee',NOW(),'Paid');
 
 LOCK TABLES `PENALTY` WRITE;
 /*!40000 ALTER TABLE `PENALTY` DISABLE KEYS */;
+INSERT INTO `PENALTY` VALUES (1,4,100.00,'Late Cancellation','2026-02-15 10:55:19','Paid'),(2,10,150.00,'No-show','2026-02-15 10:55:19','Unpaid'),(3,3,50.00,'Seat Change Fee','2026-02-15 10:55:19','Paid'),(4,2,75.00,'Delay Fee','2026-02-15 10:55:19','Paid'),(5,5,100.00,'No-show','2026-02-15 10:55:19','Unpaid'),(6,6,120.00,'Late Cancellation','2026-02-15 10:55:19','Paid'),(7,7,80.00,'No-show','2026-02-15 10:55:19','Unpaid'),(8,8,60.00,'Seat Change Fee','2026-02-15 10:55:19','Paid'),(9,9,90.00,'No-show','2026-02-15 10:55:19','Unpaid'),(10,1,40.00,'Delay Fee','2026-02-15 10:55:19','Paid');
 /*!40000 ALTER TABLE `PENALTY` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -191,26 +149,16 @@ CREATE TABLE `ROUTE` (
   `DistanceKm` decimal(5,2) DEFAULT NULL,
   `EstimatedTime` int DEFAULT NULL,
   PRIMARY KEY (`RouteID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `ROUTE`
 --
-INSERT INTO Route (RouteID, Source, Destination, DistanceKm, EstimatedTime) VALUES
-(1,'Campus','City Center',12,30),
-(2,'Campus','Railway Station',18,45),
-(3,'Campus','Airport',25,60),
-(4,'Campus','Mall',10,25),
-(5,'Campus','Tech Park',15,35),
-(6,'Campus','Bus Stand',14,30),
-(7,'Campus','Hospital',8,20),
-(8,'Campus','Metro Station',9,22),
-(9,'Campus','Industrial Area',20,50),
-(10,'Campus','Old Town',16,40);
 
 LOCK TABLES `ROUTE` WRITE;
 /*!40000 ALTER TABLE `ROUTE` DISABLE KEYS */;
+INSERT INTO `ROUTE` VALUES (1,'Campus','City Center',12.00,30),(2,'Campus','Railway Station',18.00,45),(3,'Campus','Airport',25.00,60),(4,'Campus','Mall',10.00,25),(5,'Campus','Tech Park',15.00,35),(6,'Campus','Bus Stand',14.00,30),(7,'Campus','Hospital',8.00,20),(8,'Campus','Metro Station',9.00,22),(9,'Campus','Industrial Area',20.00,50),(10,'Campus','Old Town',16.00,40);
 /*!40000 ALTER TABLE `ROUTE` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -235,15 +183,10 @@ CREATE TABLE `ROUTE_STOP` (
 --
 -- Dumping data for table `ROUTE_STOP`
 --
-INSERT INTO ROUTE_STOP (RouteID, StopID, StopOrder) VALUES
-(1,1,1),(1,2,2),(1,4,3),
-(2,1,1),(2,3,2),(2,5,3),
-(3,1,1),(3,6,2),
-(4,1,1),(4,7,2);
-
 
 LOCK TABLES `ROUTE_STOP` WRITE;
 /*!40000 ALTER TABLE `ROUTE_STOP` DISABLE KEYS */;
+INSERT INTO `ROUTE_STOP` VALUES (1,1,1),(1,2,2),(1,4,3),(2,1,1),(2,3,2),(2,5,3),(3,1,1),(3,6,2),(4,1,1),(4,7,2);
 /*!40000 ALTER TABLE `ROUTE_STOP` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -270,27 +213,16 @@ CREATE TABLE `SCHEDULE` (
   CONSTRAINT `SCHEDULE_ibfk_2` FOREIGN KEY (`ShuttleID`) REFERENCES `SHUTTLE` (`ShuttleID`),
   CONSTRAINT `SCHEDULE_ibfk_3` FOREIGN KEY (`DriverID`) REFERENCES `DRIVER` (`DriverID`),
   CONSTRAINT `check_time` CHECK ((`EndTime` > `StartTime`))
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `SCHEDULE`
 --
-INSERT INTO Schedule (ScheduleID, RouteID, ShuttleID, DriverID, StartTime, EndTime, DayOfWeek) VALUES
-(1,1,1,1,'08:00:00','08:30:00','Monday'),
-(2,2,2,2,'09:00:00','09:45:00','Monday'),
-(3,3,3,3,'10:00:00','11:00:00','Tuesday'),
-(4,4,4,4,'11:00:00','11:30:00','Tuesday'),
-(5,5,5,5,'12:00:00','12:40:00','Wednesday'),
-(6,6,6,6,'13:00:00','13:35:00','Wednesday'),
-(7,7,7,7,'14:00:00','14:25:00','Thursday'),
-(8,8,8,8,'15:00:00','15:30:00','Thursday'),
-(9,9,9,9,'16:00:00','16:50:00','Friday'),
-(10,10,10,10,'17:00:00','17:40:00','Friday');
-
 
 LOCK TABLES `SCHEDULE` WRITE;
 /*!40000 ALTER TABLE `SCHEDULE` DISABLE KEYS */;
+INSERT INTO `SCHEDULE` VALUES (1,1,1,1,'08:00:00','08:30:00','Monday'),(2,2,2,2,'09:00:00','09:45:00','Monday'),(3,3,3,3,'10:00:00','11:00:00','Tuesday'),(4,4,4,4,'11:00:00','11:30:00','Tuesday'),(5,5,5,5,'12:00:00','12:40:00','Wednesday'),(6,6,6,6,'13:00:00','13:35:00','Wednesday'),(7,7,7,7,'14:00:00','14:25:00','Thursday'),(8,8,8,8,'15:00:00','15:30:00','Thursday'),(9,9,9,9,'16:00:00','16:50:00','Friday'),(10,10,10,10,'17:00:00','17:40:00','Friday');
 /*!40000 ALTER TABLE `SCHEDULE` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -309,27 +241,16 @@ CREATE TABLE `SHUTTLE` (
   `Status` varchar(20) DEFAULT 'Active',
   PRIMARY KEY (`ShuttleID`),
   UNIQUE KEY `PlateNo` (`PlateNo`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `SHUTTLE`
 --
-INSERT INTO Shuttle (ShuttleID, PlateNo, Capacity, Model, Status) VALUES
-(1,'MH12AB1001',30,'Tata Starbus','Active'),
-(2,'MH12AB1002',35,'Tata Starbus','Active'),
-(3,'MH12AB1003',40,'Ashok Leyland','Active'),
-(4,'MH12AB1004',30,'Eicher Bus','Active'),
-(5,'MH12AB1005',32,'Tata Ultra','Active'),
-(6,'MH12AB1006',28,'Mini Bus','Active'),
-(7,'MH12AB1007',45,'Ashok Leyland','Active'),
-(8,'MH12AB1008',38,'Tata Starbus','Maintenance'),
-(9,'MH12AB1009',34,'Eicher Bus','Active'),
-(10,'MH12AB1010',36,'Tata Ultra','Active');
-
 
 LOCK TABLES `SHUTTLE` WRITE;
 /*!40000 ALTER TABLE `SHUTTLE` DISABLE KEYS */;
+INSERT INTO `SHUTTLE` VALUES (1,'MH12AB1001',30,'Tata Starbus','Active'),(2,'MH12AB1002',35,'Tata Starbus','Active'),(3,'MH12AB1003',40,'Ashok Leyland','Active'),(4,'MH12AB1004',30,'Eicher Bus','Active'),(5,'MH12AB1005',32,'Tata Ultra','Active'),(6,'MH12AB1006',28,'Mini Bus','Active'),(7,'MH12AB1007',45,'Ashok Leyland','Active'),(8,'MH12AB1008',38,'Tata Starbus','Maintenance'),(9,'MH12AB1009',34,'Eicher Bus','Active'),(10,'MH12AB1010',36,'Tata Ultra','Active');
 /*!40000 ALTER TABLE `SHUTTLE` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -346,27 +267,16 @@ CREATE TABLE `STOP` (
   `Latitude` decimal(10,8) NOT NULL,
   `Longitude` decimal(11,8) NOT NULL,
   PRIMARY KEY (`StopID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `STOP`
-
-INSERT INTO Stop (StopID, StopName, Latitude, Longitude) VALUES
-(1,'Main Gate',19.0760,72.8777),
-(2,'Market',19.0770,72.8780),
-(3,'Signal Point',19.0780,72.8790),
-(4,'City Center',19.0790,72.8800),
-(5,'Railway Station',19.0800,72.8810),
-(6,'Airport',19.0810,72.8820),
-(7,'Mall',19.0820,72.8830),
-(8,'Tech Park',19.0830,72.8840),
-(9,'Hospital',19.0840,72.8850),
-(10,'Metro',19.0850,72.8860);
-
+--
 
 LOCK TABLES `STOP` WRITE;
 /*!40000 ALTER TABLE `STOP` DISABLE KEYS */;
+INSERT INTO `STOP` VALUES (1,'Main Gate',19.07600000,72.87770000),(2,'Market',19.07700000,72.87800000),(3,'Signal Point',19.07800000,72.87900000),(4,'City Center',19.07900000,72.88000000),(5,'Railway Station',19.08000000,72.88100000),(6,'Airport',19.08100000,72.88200000),(7,'Mall',19.08200000,72.88300000),(8,'Tech Park',19.08300000,72.88400000),(9,'Hospital',19.08400000,72.88500000),(10,'Metro',19.08500000,72.88600000);
 /*!40000 ALTER TABLE `STOP` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -386,27 +296,16 @@ CREATE TABLE `TICKET` (
   PRIMARY KEY (`TicketID`),
   KEY `BookingID` (`BookingID`),
   CONSTRAINT `TICKET_ibfk_1` FOREIGN KEY (`BookingID`) REFERENCES `BOOKING` (`BookingID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `TICKET`
 --
-INSERT INTO Ticket (TicketID, BookingID, QRCode, VerifiedAt, IsVerified) VALUES
-(1,1,'QR001',NOW(),1),
-(2,2,'QR002',NOW(),1),
-(3,3,'QR003',NOW(),1),
-(4,4,'QR004',NULL,0),
-(5,5,'QR005',NOW(),1),
-(6,6,'QR006',NOW(),1),
-(7,7,'QR007',NOW(),1),
-(8,8,'QR008',NOW(),1),
-(9,9,'QR009',NOW(),1),
-(10,10,'QR010',NULL,0);
-
 
 LOCK TABLES `TICKET` WRITE;
 /*!40000 ALTER TABLE `TICKET` DISABLE KEYS */;
+INSERT INTO `TICKET` VALUES (1,1,'QR001','2026-02-15 10:55:20',1),(2,2,'QR002','2026-02-15 10:55:20',1),(3,3,'QR003','2026-02-15 10:55:20',1),(4,4,'QR004',NULL,0),(5,5,'QR005','2026-02-15 10:55:20',1),(6,6,'QR006','2026-02-15 10:55:20',1),(7,7,'QR007','2026-02-15 10:55:20',1),(8,8,'QR008','2026-02-15 10:55:20',1),(9,9,'QR009','2026-02-15 10:55:20',1),(10,10,'QR010',NULL,0);
 /*!40000 ALTER TABLE `TICKET` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -427,26 +326,16 @@ CREATE TABLE `TRIP` (
   PRIMARY KEY (`TripID`),
   KEY `ScheduleID` (`ScheduleID`),
   CONSTRAINT `TRIP_ibfk_1` FOREIGN KEY (`ScheduleID`) REFERENCES `SCHEDULE` (`ScheduleID`)
-) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
 /*!40101 SET character_set_client = @saved_cs_client */;
 
 --
 -- Dumping data for table `TRIP`
 --
-INSERT INTO Trip (TripID, ScheduleID, Date, ActualStart, ActualEnd, Status) VALUES
-(1,1,'2026-02-15','08:05:00','08:32:00','Completed'),
-(2,2,'2026-02-15','09:02:00','09:50:00','Completed'),
-(3,3,'2026-02-16','10:05:00','11:05:00','Completed'),
-(4,4,'2026-02-16','11:02:00','11:33:00','Completed'),
-(5,5,'2026-02-17','12:05:00','12:42:00','Completed'),
-(6,6,'2026-02-17','13:03:00','13:38:00','Completed'),
-(7,7,'2026-02-18','14:02:00','14:27:00','Completed'),
-(8,8,'2026-02-18','15:04:00','15:32:00','Completed'),
-(9,9,'2026-02-19','16:05:00','16:55:00','Completed'),
-(10,10,'2026-02-19','17:02:00','17:45:00','Completed');
 
 LOCK TABLES `TRIP` WRITE;
 /*!40000 ALTER TABLE `TRIP` DISABLE KEYS */;
+INSERT INTO `TRIP` VALUES (1,1,'2026-02-15','2008-05-00 00:00:00','0000-00-00 00:00:00','Completed'),(2,2,'2026-02-15','2009-02-00 00:00:00','0000-00-00 00:00:00','Completed'),(3,3,'2026-02-16','2010-05-00 00:00:00','2011-05-00 00:00:00','Completed'),(4,4,'2026-02-16','2011-02-00 00:00:00','0000-00-00 00:00:00','Completed'),(5,5,'2026-02-17','2012-05-00 00:00:00','0000-00-00 00:00:00','Completed'),(6,6,'2026-02-17','2013-03-00 00:00:00','0000-00-00 00:00:00','Completed'),(7,7,'2026-02-18','2014-02-00 00:00:00','0000-00-00 00:00:00','Completed'),(8,8,'2026-02-18','2015-04-00 00:00:00','0000-00-00 00:00:00','Completed'),(9,9,'2026-02-19','2016-05-00 00:00:00','0000-00-00 00:00:00','Completed'),(10,10,'2026-02-19','2017-02-00 00:00:00','0000-00-00 00:00:00','Completed');
 /*!40000 ALTER TABLE `TRIP` ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -467,4 +356,4 @@ UNLOCK TABLES;
 /*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
 /*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
 
--- Dump completed on 2026-02-15  2:04:09
+-- Dump completed on 2026-02-15 16:29:21
